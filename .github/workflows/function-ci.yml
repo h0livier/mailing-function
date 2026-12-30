@@ -1,0 +1,26 @@
+name: Function Project Continuous Integration
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build Function App
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROJECT_PATH: Function/MailingFunction.csproj
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11'
+
+      - name: Restore
+        run: dotnet restore "$PROJECT_PATH"
+
+      - name: Build
+        run: dotnet build "$PROJECT_PATH" --configuration Release --no-restore
