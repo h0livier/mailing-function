@@ -4,8 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  # À adapter
-  FUNCTIONAPP_NAME: my-function-app
+  FUNCTIONAPP_NAME: mailing-function-p
   PROJECT_PATH: Function/Function.csproj
   DOTNET_VERSION: '11.0.x'
 
