@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Function/Function.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" />
+</Solution>
