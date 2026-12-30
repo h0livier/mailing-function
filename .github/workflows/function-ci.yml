@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      PROJECT_PATH: Function/MailingFunction.csproj
+      PROJECT_PATH: Function/Function.csproj
 
     steps:
       - uses: actions/checkout@v7
