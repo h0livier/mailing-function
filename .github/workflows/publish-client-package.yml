@@ -1,0 +1,33 @@
+name: Publish Package
+
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '11.0.x' }
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          registry-url: https://npm.pkg.github.com
+          scope: '@h0livier'
+      - run: npm ci
+      - name: Get OpenAPI spec
+        run: |
+          npm i -g azure-functions-core-tools@4
+          dotnet publish Function/Function.csproj --configuration Release --output ./publish
+          cd publish && (func start --port 7111 &) 
+          npx wait-on http://localhost:7071/api/swagger.json
+      - run: npm run build
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
