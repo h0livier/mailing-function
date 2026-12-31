@@ -27,10 +27,8 @@ jobs:
       - name: Get OpenAPI spec
         working-directory: .
         run: |
-          npm i -g azure-functions-core-tools@4
-          dotnet publish Function/Function.csproj --configuration Release --output ./publish
-          cd publish && (func start --port 7111 &) 
-          npx wait-on http://localhost:7071/api/swagger.json
+          dotnet run --project Function/Function -c Release --urls http://localhost:7111 &
+          npx --yes wait-on http-get://localhost:5181/openapi/v1.json --timeout 60000
       - run: npm run build
       - run: npm publish
         env:
