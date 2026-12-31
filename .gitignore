@@ -19,3 +19,7 @@ override.tf.json
 *_override.tf.json
 .terraformrc
 terraform.rc
+
+node_modules
+dist
+ApiClient.ts

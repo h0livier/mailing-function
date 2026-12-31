@@ -1,0 +1,24 @@
+{
+  "runtime": "Net100",
+  "documentGenerator": {
+    "fromDocument": {
+      "url": "http://localhost:7111/api/openapi.json"
+    }
+  },
+  "codeGenerators": {
+    "openApiToTypeScriptClient": {
+      "className": "ApiClient",
+      "template": "Fetch",
+      "typeScriptVersion": 5.5,
+      "generateClientClasses": true,
+      "generateClientInterfaces": true,
+      "injectHttpClient": true,
+      "operationGenerationMode": "SingleClientFromOperationId",
+      "typeStyle": "Interface",
+      "dateTimeType": "Date",
+      "nullValue": "Undefined",
+      "generateOptionalParameters": true,
+      "output": "src/ApiClient.ts"
+    }
+  }
+}
