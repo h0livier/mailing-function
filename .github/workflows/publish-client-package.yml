@@ -11,6 +11,9 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v4
@@ -22,6 +25,7 @@ jobs:
           scope: '@h0livier'
       - run: npm ci
       - name: Get OpenAPI spec
+        working-directory: .
         run: |
           npm i -g azure-functions-core-tools@4
           dotnet publish Function/Function.csproj --configuration Release --output ./publish
