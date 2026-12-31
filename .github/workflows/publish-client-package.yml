@@ -27,8 +27,8 @@ jobs:
       - name: Get OpenAPI spec
         working-directory: .
         run: |
-          dotnet run --project Function/Function -c Release --urls http://localhost:7111 &
-          npx --yes wait-on http-get://localhost:5181/openapi/v1.json --timeout 60000
+          dotnet run --project Function/Function.csproj -c Release --urls http://localhost:7111 &
+          npx --yes wait-on http-get://localhost:7111/openapi/v1.json --timeout 60000
       - run: npm run build
       - run: npm publish
         env:
