@@ -28,7 +28,7 @@ jobs:
 
       - name: Install Functions Core Tools
         working-directory: .
-        run: npm i -g azure-functions-core-tools@4 --unsafe-perm true && func --version
+        run: npm i -g  --allow-scripts=azure-functions-core-tools azure-functions-core-tools@4 --unsafe-perm true && func --version
 
       - name: Get OpenAPI spec
         working-directory: Function
