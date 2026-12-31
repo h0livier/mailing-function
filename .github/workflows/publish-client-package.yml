@@ -28,7 +28,7 @@ jobs:
 
       - name: Install Functions Core Tools
         working-directory: .
-        run: npm i -g azure-functions-core-tools@4 --unsafe-perm true
+        run: npm i -g azure-functions-core-tools@4 --unsafe-perm true && func --version
 
       - name: Get OpenAPI spec
         working-directory: Function
@@ -37,7 +37,7 @@ jobs:
           AzureWebJobsStorage: UseDevelopmentStorage=true
         run: |
             func start --port 7111 > ../func.log 2>&1 &
-            npx --yes wait-on http-get://localhost:7111/api/openapi.json --timeout 90000 \
+            npx --yes wait-on http-get://localhost:7111/api/openapi.json --timeout 30000 \
             || { cat ../func.log; exit 1; }
           
       - run: npm version "${{ github.event.release.tag_name }}" --no-git-tag-version --allow-same-version
