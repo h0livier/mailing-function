@@ -23,12 +23,24 @@ jobs:
           node-version: 26
           registry-url: https://npm.pkg.github.com
           scope: '@h0livier'
+          
       - run: npm ci
-      - name: Get OpenAPI spec
+
+      - name: Install Functions Core Tools
         working-directory: .
+        run: npm i -g azure-functions-core-tools@4 --unsafe-perm true
+
+      - name: Get OpenAPI spec
+        working-directory: Function
+        env:
+          FUNCTIONS_WORKER_RUNTIME: dotnet-isolated
+          AzureWebJobsStorage: UseDevelopmentStorage=true
         run: |
-          dotnet run --project Function/Function.csproj -c Release --urls http://localhost:7111 &
-          npx --yes wait-on http-get://localhost:7111/api/openapi.json --timeout 60000
+            func start --port 7111 > ../func.log 2>&1 &
+            npx --yes wait-on http-get://localhost:7111/api/openapi.json --timeout 90000 \
+            || { cat ../func.log; exit 1; }
+          
+      - run: npm version "${{ github.event.release.tag_name }}" --no-git-tag-version --allow-same-version
       - run: npm run build
       - run: npm publish
         env:
